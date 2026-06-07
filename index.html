@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="澳洲本地宠物食品与毛发洗护精选店">
+  <title>Wattle & Paw | 澳洲宠物食品与洗护</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="notice">澳洲订单满 A$79 免费配送 · 30 天轻松退换</div>
+
+  <header class="site-header">
+    <div class="header-main shell">
+      <button class="icon-btn mobile-menu-btn" id="menuBtn" aria-label="打开菜单"><i data-lucide="menu"></i></button>
+      <a class="brand" href="#" aria-label="Wattle and Paw 首页">
+        <span class="brand-mark"><i data-lucide="paw-print"></i></span>
+        <span>Wattle <b>&</b> Paw</span>
+      </a>
+      <form class="search" id="searchForm">
+        <i data-lucide="search"></i>
+        <input id="searchInput" type="search" placeholder="搜索食品、洗护或品牌">
+        <button type="submit">搜索</button>
+      </form>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="查找门店" title="查找门店"><i data-lucide="map-pin"></i></button>
+        <button class="icon-btn account-btn" aria-label="账户" title="账户"><i data-lucide="user-round"></i></button>
+        <button class="cart-btn" id="cartBtn" aria-label="购物车">
+          <i data-lucide="shopping-bag"></i><span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav shell" id="nav">
+      <a href="#products" data-filter="all">全部商品</a>
+      <a href="#products" data-filter="food">狗狗食品</a>
+      <a href="#products" data-filter="cat">猫咪食品</a>
+      <a href="#products" data-filter="groom">洗护毛发</a>
+      <a href="#products" data-filter="health">健康护理</a>
+      <a href="#services">门店洗护</a>
+      <a class="sale-link" href="#products" data-filter="sale">本周特价</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="assets/hero-pets.png" alt="毛发健康的狗狗与猫咪和宠物用品">
+      <div class="hero-overlay"></div>
+      <div class="hero-content shell">
+        <span class="eyebrow">澳洲本地宠物精选</span>
+        <h1>吃得安心，<br>毛发自然亮。</h1>
+        <p>从日常营养到温和洗护，为每一只家庭成员认真挑选。</p>
+        <div class="hero-buttons">
+          <a class="btn primary" href="#products" data-filter="food">选购宠物食品</a>
+          <a class="btn secondary" href="#products" data-filter="groom">选购洗护产品</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits shell" aria-label="服务优势">
+      <div><i data-lucide="badge-check"></i><span><b>认真选品</b>澳洲本地可信来源</span></div>
+      <div><i data-lucide="truck"></i><span><b>快速发货</b>墨尔本仓库 1-2 日出库</span></div>
+      <div><i data-lucide="messages-square"></i><span><b>中文咨询</b>帮你找到适合的产品</span></div>
+      <div><i data-lucide="rotate-ccw"></i><span><b>轻松退换</b>30 天无忧保障</span></div>
+    </section>
+
+    <section class="section shell">
+      <div class="section-head">
+        <div><span class="eyebrow">从需要出发</span><h2>今天为它选什么？</h2></div>
+      </div>
+      <div class="category-grid">
+        <article class="category-card grooming-card">
+          <img src="assets/grooming.png" alt="宠物毛发洗护产品">
+          <div class="category-content">
+            <span>敏感肌适用</span>
+            <h3>洗护毛发</h3>
+            <p>温和清洁、顺滑梳理与日常护毛。</p>
+            <a href="#products" data-filter="groom">查看洗护 <i data-lucide="arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="category-card food-card">
+          <img src="assets/food.png" alt="狗狗猫咪与宠物食品">
+          <div class="category-content">
+            <span>营养透明</span>
+            <h3>每日好食</h3>
+            <p>主粮、冻干、零食与功能营养补充。</p>
+            <a href="#products" data-filter="food">查看食品 <i data-lucide="arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="product-section" id="products">
+      <div class="shell">
+        <div class="section-head product-head">
+          <div><span class="eyebrow">宠主近期常购</span><h2>人气精选</h2></div>
+          <div class="filters" role="group" aria-label="商品筛选">
+            <button class="active" data-filter="all">全部</button>
+            <button data-filter="food">食品</button>
+            <button data-filter="groom">洗护</button>
+            <button data-filter="health">健康</button>
+            <button data-filter="sale">特价</button>
+          </div>
+        </div>
+        <div class="result-line"><span id="resultCount">8 件商品</span><button id="clearSearch">清除搜索</button></div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state" id="emptyState">
+          <i data-lucide="search-x"></i>
+          <h3>暂时没有找到商品</h3>
+          <p>试试其他关键词或清除筛选。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-band" id="services">
+      <div class="shell service-grid">
+        <div class="service-copy">
+          <span class="eyebrow light">门店洗护服务</span>
+          <h2>专业洗护，回家就能抱。</h2>
+          <p>从基础清洁到毛发护理，由经验丰富的宠物美容师温柔完成。在线预约后，我们会电话确认宠物情况。</p>
+          <button class="btn coral" id="bookBtn">预约洗护</button>
+        </div>
+        <div class="service-list">
+          <div><i data-lucide="sparkles"></i><span><b>基础洗护</b>清洁、吹干、梳毛</span><strong>A$55 起</strong></div>
+          <div><i data-lucide="scissors"></i><span><b>全套美容</b>洗护、修剪、指甲护理</span><strong>A$95 起</strong></div>
+          <div><i data-lucide="heart-pulse"></i><span><b>敏感肌护理</b>低敏产品与轻柔流程</span><strong>A$75 起</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter shell">
+      <div><span class="eyebrow">Wattle & Paw Club</span><h2>新客首单减 A$10</h2><p>订阅每月宠物护理提醒与会员专属优惠。</p></div>
+      <form id="newsletterForm"><input type="email" placeholder="输入邮箱地址" required><button class="btn primary">领取优惠</button></form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-grid">
+      <div><a class="brand footer-brand" href="#"><span class="brand-mark"><i data-lucide="paw-print"></i></span><span>Wattle <b>&</b> Paw</span></a><p>为澳洲家庭提供可信赖的宠物食品、洗护产品与本地服务。</p></div>
+      <div><b>选购</b><a href="#products">狗狗食品</a><a href="#products">猫咪食品</a><a href="#products">洗护毛发</a></div>
+      <div><b>帮助</b><a href="#">配送与退换</a><a href="#">联系我们</a><a href="#">常见问题</a></div>
+      <div><b>联系我们</b><span>Mon-Fri 9:00-17:00</span><span>hello@wattleandpaw.com.au</span><span>Melbourne, VIC</span></div>
+    </div>
+    <div class="footer-bottom shell"><span>© 2026 Wattle & Paw Australia</span><span>Visa · Mastercard · PayPal · Afterpay</span></div>
+  </footer>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header"><div><span class="eyebrow">你的订单</span><h2>购物车</h2></div><button class="icon-btn" id="closeCart" aria-label="关闭购物车"><i data-lucide="x"></i></button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty"><i data-lucide="shopping-bag"></i><h3>购物车还是空的</h3><p>从人气精选中选一些适合它的好东西。</p></div>
+    <div class="cart-footer"><div><span>小计</span><strong id="cartTotal">A$0.00</strong></div><button class="btn primary checkout-btn">去结账</button><small>结账时计算配送费用</small></div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="toast" id="toast"><i data-lucide="check-circle-2"></i><span></span></div>
+
+  <dialog id="bookingDialog">
+    <button class="icon-btn dialog-close" id="closeDialog"><i data-lucide="x"></i></button>
+    <span class="eyebrow">预约门店洗护</span>
+    <h2>告诉我们宠物的情况</h2>
+    <form id="bookingForm">
+      <label>你的姓名<input required placeholder="姓名"></label>
+      <label>联系电话<input required placeholder="04xx xxx xxx"></label>
+      <label>宠物类型<select><option>狗狗</option><option>猫咪</option></select></label>
+      <label>服务项目<select><option>基础洗护</option><option>全套美容</option><option>敏感肌护理</option></select></label>
+      <button class="btn primary">提交预约</button>
+    </form>
+  </dialog>
+</body>
+</html>
